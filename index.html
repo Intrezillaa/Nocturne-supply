@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOCTURNE SUPPLY — Heavyweight Streetwear, Footwear &amp; Daily Essentials</title>
+  <!-- Google Fonts: Architectural Display + Clean UI + Technical Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#0A0B0D',
+            graphite: '#131519',
+            charcoal: '#1B1E24',
+            hairline: '#272B33',
+            bone: '#F4F4F5',
+            ash: '#9CA3AF',
+            ember: '#F59E0B',
+            emberDark: '#D97706',
+            crimson: '#EF4444',
+            emeraldPop: '#10B981',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            nocturne: '0 22px 50px -12px rgba(0, 0, 0, 0.78)',
+            card: '0 10px 30px -12px rgba(0, 0, 0, 0.55)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0A0B0D;
+      color: #F4F4F5;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-void text-bone selection:bg-ember selection:text-void overflow-x-hidden">
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 1: PURE PUBLIC CUSTOMER STOREFRONT (ZERO ADMIN UI OR TRIGGERS)     -->
+  <!-- ======================================================================= -->
+  <div id="storefrontApp">
+
+    <!-- Top Announcement Bar (Smoked Graphite + Crimson Drop Pulse + Burnished Ember) -->
+    <div class="bg-graphite border-b border-hairline text-bone text-xs sm:text-[13px] py-2.5 px-4 text-center tracking-wide">
+      <span class="inline-block w-2 h-2 rounded-full bg-crimson mr-2 align-middle animate-pulse"></span>
+      <span class="font-mono-tech text-ember font-bold">ARCHIVE DROP 04 LIVE</span> &nbsp;•&nbsp; Complimentary Lagos &amp; Abuja dispatch on orders over <span class="font-mono-tech font-semibold text-bone underline decoration-ember decoration-2 underline-offset-4">₦65,000</span>
+    </div>
+
+    <!-- Sticky Dark Glass Header -->
+    <header class="sticky top-0 z-40 bg-void/90 backdrop-blur-md border-b border-hairline transition-all">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <!-- Brand Wordmark: NOCTURNE / SUPPLY -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <span class="w-9 h-9 rounded-xl bg-charcoal border border-hairline text-ember flex items-center justify-center font-display text-base font-bold tracking-tighter shadow-sm group-hover:bg-ember group-hover:text-void group-hover:border-ember transition-colors">
+            NS
+          </span>
+          <div>
+            <span class="font-display text-lg sm:text-2xl font-bold tracking-tight text-bone leading-none block uppercase">
+              Nocturne <span class="text-ember">/</span> <span class="text-ash font-semibold">Supply</span>
+            </span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-ash block mt-0.5">Streetwear • Footwear • Daily Essentials</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-ash">
+          <a href="#catalog" onclick="setCategory('All')" class="hover:text-ember transition-colors">All Pieces</a>
+          <a href="#catalog" onclick="setCategory('Tees & Tops')" class="hover:text-ember transition-colors">Tees &amp; Tops</a>
+          <a href="#catalog" onclick="setCategory('Joggers & Denim')" class="hover:text-ember transition-colors">Joggers &amp; Denim</a>
+          <a href="#catalog" onclick="setCategory('Footwear')" class="hover:text-ember transition-colors">Footwear</a>
+          <a href="#catalog" onclick="setCategory('Daily Essentials')" class="hover:text-ember transition-colors">Daily Essentials</a>
+          <a href="#reviews" class="hover:text-ember transition-colors">Reviews</a>
+        </nav>
+
+        <!-- Actions: Search Toggle & Burnished Ember Bag Button -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button
+            type="button"
+            onclick="toggleSearchBar()"
+            aria-label="Search catalog"
+            class="p-2.5 rounded-xl border border-hairline bg-graphite hover:bg-charcoal hover:border-ember/50 text-bone transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onclick="openBag()"
+            class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-ember hover:bg-emberDark text-void text-sm font-bold transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13H7L6 7z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2"></path>
+            </svg>
+            <span>Bag</span>
+            <span id="bagCountBadge" class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-md bg-void text-ember font-mono-tech text-xs font-bold">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Search Bar -->
+      <div id="searchBarContainer" class="hidden border-t border-hairline bg-graphite px-4 py-3">
+        <div class="max-w-2xl mx-auto relative flex items-center">
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Search waffle tees, cargo joggers, carpenter jorts, baggy denim, Chelsea boots, EVA clogs, oud..."
+            class="w-full pl-4 pr-14 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone placeholder:text-ash focus:outline-none focus:border-ember"
+          />
+          <button
+            type="button"
+            onclick="clearSearch()"
+            class="absolute right-3 text-xs font-semibold text-ash hover:text-bone px-2 py-1"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Bleed Nocturnal Editorial Split Hero (Standalone Object Frame Only) -->
+    <section id="top" class="relative overflow-hidden bg-void border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-hairline bg-graphite shadow-nocturne">
+          
+          <!-- Left Column: Nocturnal Editorial Statement -->
+          <div class="lg:col-span-6 bg-graphite text-bone p-8 sm:p-11 lg:p-12 flex flex-col justify-between space-y-8 border-b lg:border-b-0 lg:border-r border-hairline">
+            <div class="space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-charcoal border border-hairline text-ember font-mono-tech text-xs font-semibold tracking-wider uppercase">
+                <span class="w-2 h-2 rounded-full bg-crimson"></span>
+                <span>Garment-First Silhouettes &amp; Footwear</span>
+              </div>
+
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold text-bone leading-[1.03] tracking-tight uppercase">
+                Heavy <span class="text-ember">drape.</span> Sharp silhouettes.
+              </h1>
+
+              <p class="text-ash text-base sm:text-lg leading-relaxed max-w-xl">
+                Boxy waffle tees, technical ripstop overshirts, heavyweight cargo joggers, raw selvedge baggy jeans, carpenter jorts, lug-sole boots, molded clogs, and smoked oud essentials—displayed strictly as standalone pieces with zero mannequins or distraction.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <a
+                  href="#catalog"
+                  class="px-7 py-3.5 rounded-xl bg-ember hover:bg-emberDark text-void text-sm font-bold tracking-wide transition-all shadow-sm uppercase"
+                >
+                  Shop All Pieces
+                </a>
+                <a
+                  href="#standards"
+                  class="px-7 py-3.5 rounded-xl bg-charcoal hover:bg-void text-bone border border-hairline hover:border-ember/50 text-sm font-semibold tracking-wide transition-colors"
+                >
+                  Fabric &amp; Craft Standards
+                </a>
+              </div>
+            </div>
+
+            <!-- High-Contrast Charcoal Telemetry Strip -->
+            <div class="pt-6 border-t border-hairline grid grid-cols-3 gap-3 sm:gap-4">
+              <div class="bg-void/80 rounded-2xl p-3.5 border border-hairline">
+                <p class="font-mono-tech text-lg sm:text-xl font-bold text-ember">340–480 GSM</p>
+                <p class="text-[11px] text-ash mt-0.5">Combed Terry &amp; Waffle</p>
+              </div>
+              <div class="bg-void/80 rounded-2xl p-3.5 border border-hairline">
+                <p class="font-mono-tech text-lg sm:text-xl font-bold text-bone">14.5 OZ</p>
+                <p class="text-[11px] text-ash mt-0.5">Raw Selvedge Denim</p>
+              </div>
+              <div class="bg-void/80 rounded-2xl p-3.5 border border-hairline">
+                <p class="font-mono-tech text-lg sm:text-xl font-bold text-emeraldPop">24–48H</p>
+                <p class="text-[11px] text-ash mt-0.5">Lagos &amp; Abuja Dispatch</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Standalone Garment/Object Frame (Zero People/Models/Mannequins) -->
+          <div class="lg:col-span-6 bg-void p-5 sm:p-8 flex flex-col justify-center">
+            <div class="relative rounded-2xl overflow-hidden bg-graphite border border-hairline">
+              <div class="relative aspect-[4/4] sm:aspect-[5/4] overflow-hidden bg-charcoal">
+                <img
+                  id="heroImage"
+                  src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=1200&q=85"
+                  alt="Nocturne Supply Featured Piece"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=85';"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Elevated Smoked Graphite & Ember Featured Item Card -->
+              <div class="mt-4 sm:mt-0 sm:absolute sm:bottom-5 sm:left-5 sm:right-5 bg-graphite/95 backdrop-blur-md text-bone rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-nocturne border border-hairline">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-ember text-void font-mono-tech text-[10px] uppercase tracking-widest font-bold">Featured Drop</span>
+                    <span id="heroSpotlightSku" class="font-mono-tech text-[10px] text-ash">NS-TOP-01</span>
+                  </div>
+                  <h2 id="heroSpotlightTitle" class="font-display text-lg sm:text-xl font-bold text-bone leading-tight truncate">Boxy Thermal Waffle Tee</h2>
+                  <p id="heroSpotlightSub" class="font-mono-tech text-xs text-ash mt-0.5 truncate">Tees &amp; Tops • S, M, L, XL</p>
+                </div>
+                <button
+                  id="heroSpotlightBtn"
+                  type="button"
+                  onclick="openHeroFeaturedQuickView()"
+                  class="shrink-0 px-4 py-2.5 rounded-xl bg-ember hover:bg-emberDark text-void font-mono-tech text-xs font-bold transition-colors shadow-sm"
+                >
+                  Select Size • ₦32,000
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Charcoal Utility Standards Band -->
+    <section id="standards" class="bg-graphite text-bone border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div>
+            <span class="font-mono-tech text-xs uppercase tracking-[0.22em] text-ember font-bold">ARCHIVE CONSTRUCTION</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-bone mt-1 uppercase">Built For Daily Rotation</h2>
+          </div>
+          <span class="font-mono-tech text-xs text-ash">Pre-shrunk knits, bar-tacked utility denim, lugged soles &amp; concentrated grooming</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-void border border-hairline hover:border-ember/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-charcoal border border-hairline text-ember flex items-center justify-center shrink-0 mt-0.5 font-mono-tech text-xs font-bold">
+              01
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-bone">Heavyweight Knits &amp; Ripstop</h3>
+              <p class="text-xs sm:text-sm text-ash mt-1.5 leading-relaxed">Drop-shoulder waffle tees, technical ripstop overshirts, and brushed French-terry fleece cut with structured collars and cuffs.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-void border border-hairline hover:border-ember/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-ember text-void flex items-center justify-center shrink-0 mt-0.5 font-mono-tech text-xs font-bold">
+              02
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-bone">Selvedge Denim &amp; Footwear</h3>
+              <p class="text-xs sm:text-sm text-ash mt-1.5 leading-relaxed">Stacked baggy denim, washed carpenter jorts, full-grain Chelsea boots, monochrome court sneakers, and molded EVA clogs.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-void border border-hairline hover:border-ember/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-charcoal border border-hairline text-emeraldPop flex items-center justify-center shrink-0 mt-0.5 font-mono-tech text-xs font-bold">
+              03
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-bone">Daily Scent &amp; Grooming</h3>
+              <p class="text-xs sm:text-sm text-ash mt-1.5 leading-relaxed">High-oil smoked oud extrait de parfum and matte volcanic clay formulated for clean hold and lasting wear.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Section (Obsidian Void Canvas + Filter Pills + Sort Dropdown) -->
+    <main id="catalog" class="bg-void max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="flex flex-col gap-6 mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-charcoal border border-hairline text-ember font-mono-tech text-xs uppercase tracking-[0.18em] font-bold">NOCTURNE ARCHIVE</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-bone mt-2 uppercase">
+              Tees, Joggers, Denim, Footwear &amp; Essentials
+            </h2>
+          </div>
+
+          <!-- Sort Dropdown -->
+          <div class="flex items-center gap-2.5 self-start sm:self-auto">
+            <label for="sortSelect" class="font-mono-tech text-xs uppercase text-ash">Sort:</label>
+            <select
+              id="sortSelect"
+              onchange="handleSortChange(this.value)"
+              class="px-3.5 py-2.5 rounded-xl bg-graphite border border-hairline text-xs sm:text-sm font-semibold text-bone focus:outline-none focus:border-ember"
+            >
+              <option value="featured">Featured Drops</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-cat="All" onclick="setCategory('All')" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ember text-void shadow-xs transition-colors whitespace-nowrap">
+            All Pieces
+          </button>
+          <button type="button" data-cat="Tees & Tops" onclick="setCategory('Tees & Tops')" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-graphite text-bone border border-hairline hover:border-ember/50 transition-colors whitespace-nowrap">
+            Tees &amp; Tops
+          </button>
+          <button type="button" data-cat="Joggers & Denim" onclick="setCategory('Joggers & Denim')" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-graphite text-bone border border-hairline hover:border-ember/50 transition-colors whitespace-nowrap">
+            Joggers &amp; Denim
+          </button>
+          <button type="button" data-cat="Footwear" onclick="setCategory('Footwear')" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-graphite text-bone border border-hairline hover:border-ember/50 transition-colors whitespace-nowrap">
+            Footwear
+          </button>
+          <button type="button" data-cat="Daily Essentials" onclick="setCategory('Daily Essentials')" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-graphite text-bone border border-hairline hover:border-ember/50 transition-colors whitespace-nowrap">
+            Daily Essentials
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+      <!-- Empty Filter State -->
+      <div id="emptyState" class="hidden text-center py-16 bg-graphite rounded-3xl border border-hairline">
+        <p class="font-display text-2xl font-bold text-bone">No pieces match your search.</p>
+        <p class="text-sm text-ash mt-1">Reset filters to explore tees, cargo joggers, jorts, baggy denim, footwear, and essentials.</p>
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="mt-5 px-6 py-2.5 rounded-xl bg-ember text-void text-xs font-bold uppercase tracking-wider"
+        >
+          View Full Archive
+        </button>
+      </div>
+    </main>
+
+    <!-- Verified Buyer Reviews Section (Smoked Graphite Band) -->
+    <section id="reviews" class="bg-graphite border-y border-hairline py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-charcoal border border-hairline text-emeraldPop font-mono-tech text-[11px] uppercase tracking-[0.2em] font-bold">VERIFIED FIT &amp; QUALITY</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-bone mt-2 uppercase">
+              Customer Fit &amp; Rotation Reviews
+            </h2>
+            <div id="reviewSummaryBar" class="flex items-center gap-3 mt-2 text-sm text-ash"></div>
+          </div>
+
+          <button
+            type="button"
+            onclick="openReviewModal()"
+            class="self-start md:self-auto px-6 py-3 rounded-xl bg-charcoal hover:bg-ember text-bone hover:text-void border border-hairline hover:border-ember text-xs sm:text-sm font-bold transition-colors shadow-sm"
+          >
+            + Write a Review
+          </button>
+        </div>
+
+        <!-- Approved Reviews Grid -->
+        <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Sizing & Styling Concierge Banner (Smoked Graphite + Burnished Ember CTA) -->
+    <section class="bg-void max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="rounded-3xl bg-graphite border border-hairline p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-nocturne">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-block px-3 py-1 rounded-lg bg-void border border-hairline text-ember font-mono-tech text-xs uppercase tracking-[0.2em] font-bold">FIT &amp; SIZING DESK</span>
+          <h3 class="font-display text-3xl sm:text-4xl font-bold text-bone uppercase">
+            Need help choosing boxy tee drape, denim waist, or EU footwear sizing?
+          </h3>
+          <p class="text-sm sm:text-base text-ash leading-relaxed">
+            Message our Nocturne Supply styling team on WhatsApp for exact garment flat measurements (chest, inseam, outseam), boot last fit, or multi-piece bundle pricing.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/2348000000000?text=Hello%20Nocturne%20Supply%2C%20I%20need%20sizing%20and%20measurement%20details%20for%20an%20order."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 px-7 py-3.5 rounded-xl bg-ember hover:bg-emberDark text-void text-sm font-bold transition-colors shadow-md uppercase"
+        >
+          Chat Sizing Desk on WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- Full-Width Smoked Graphite Footer (Zero Admin Links) -->
+    <footer class="bg-graphite text-bone border-t border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-hairline">
+          <div class="md:col-span-2 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-charcoal border border-hairline text-ember flex items-center justify-center font-display text-sm font-bold">NS</span>
+              <span class="font-display text-2xl font-bold text-bone uppercase">
+                Nocturne <span class="text-ember">/</span> <span class="text-ash">Supply</span>
+              </span>
+            </div>
+            <p class="text-sm text-ash max-w-md leading-relaxed">
+              Heavyweight streetwear garments, selvedge denim, carpenter jorts, lugged footwear, and daily grooming essentials built for lasting daily rotation.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-mono-tech text-xs uppercase tracking-widest font-bold text-ember mb-3">Departments</h4>
+            <ul class="space-y-2 text-sm text-ash">
+              <li><a href="#catalog" onclick="setCategory('Tees & Tops')" class="hover:text-bone transition-colors">Tees &amp; Technical Tops</a></li>
+              <li><a href="#catalog" onclick="setCategory('Joggers & Denim')" class="hover:text-bone transition-colors">Joggers, Jorts &amp; Denim</a></li>
+              <li><a href="#catalog" onclick="setCategory('Footwear')" class="hover:text-bone transition-colors">Sneakers, Boots &amp; Clogs</a></li>
+              <li><a href="#catalog" onclick="setCategory('Daily Essentials')" class="hover:text-bone transition-colors">Daily Scent &amp; Grooming</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-mono-tech text-xs uppercase tracking-widest font-bold text-ember mb-3">Dispatch &amp; Exchange</h4>
+            <ul class="space-y-2 text-sm text-ash">
+              <li>Lagos Mainland &amp; Island Express</li>
+              <li>Abuja &amp; Nationwide Insured Transit</li>
+              <li>7-Day Unworn Size Exchange</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ash">
+          <span>© 2026 Nocturne Supply. All rights reserved.</span>
+          <span class="font-mono-tech text-bone/80">LAGOS • ABUJA • NATIONWIDE</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Quick-View Product Detail & Size Modal -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+      <div class="bg-graphite border border-hairline rounded-3xl max-w-2xl w-full overflow-hidden shadow-nocturne animate-fade-up">
+        <div id="quickViewContent"></div>
+      </div>
+    </div>
+
+    <!-- Customer Write-a-Review Modal -->
+    <div id="reviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+      <div class="bg-graphite border border-hairline rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-nocturne animate-fade-up">
+        <div class="flex items-center justify-between pb-4 border-b border-hairline">
+          <div>
+            <span class="font-mono-tech text-[11px] uppercase tracking-widest text-ember font-bold">Verified Feedback</span>
+            <h3 class="font-display text-2xl font-bold text-bone uppercase">Submit a Fit &amp; Quality Review</h3>
+          </div>
+          <button type="button" onclick="closeReviewModal()" class="p-2 rounded-xl hover:bg-charcoal text-ash hover:text-bone">✕</button>
+        </div>
+
+        <form id="customerReviewForm" onsubmit="submitCustomerReview(event)" class="mt-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="revName" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">Your Name *</label>
+              <input id="revName" type="text" required placeholder="e.g. Tunde K." class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember" />
+            </div>
+            <div>
+              <label for="revLocation" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">City &amp; Size Ordered</label>
+              <input id="revLocation" type="text" placeholder="e.g. Lekki • Size L" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember" />
+            </div>
+          </div>
+
+          <div>
+            <label for="revProduct" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">Piece Purchased *</label>
+            <select id="revProduct" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-ash mb-1.5">Rating *</label>
+            <div id="starPicker" class="flex items-center gap-1.5">
+              <button type="button" data-star="1" onclick="setReviewRating(1)" class="star-pick text-2xl text-ember focus:outline-none">★</button>
+              <button type="button" data-star="2" onclick="setReviewRating(2)" class="star-pick text-2xl text-ember focus:outline-none">★</button>
+              <button type="button" data-star="3" onclick="setReviewRating(3)" class="star-pick text-2xl text-ember focus:outline-none">★</button>
+              <button type="button" data-star="4" onclick="setReviewRating(4)" class="star-pick text-2xl text-ember focus:outline-none">★</button>
+              <button type="button" data-star="5" onclick="setReviewRating(5)" class="star-pick text-2xl text-ember focus:outline-none">★</button>
+              <span id="starPickerLabel" class="text-xs text-ash ml-2 font-semibold">5.0 — Heavyweight &amp; True to Fit</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="revText" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">Fit &amp; Material Notes *</label>
+            <textarea id="revText" rows="3" required placeholder="Share notes on fabric weight, drape, footwear comfort, or scent longevity..." class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"></textarea>
+          </div>
+
+          <p class="text-[11px] text-ash bg-void px-3.5 py-2.5 rounded-xl border border-hairline">
+            Reviews enter a Pending Approval queue and are verified by our archive team before publishing.
+          </p>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-ember hover:bg-emberDark text-void text-sm font-bold transition-colors uppercase tracking-wide">
+            Submit Review
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Slide-Over Interactive Size-Aware Order Bag & WhatsApp Checkout Drawer -->
+    <div id="bagBackdrop" onclick="closeBag()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs transition-opacity"></div>
+    <aside
+      id="bagDrawer"
+      aria-label="Shopping Bag"
+      class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-graphite border-l border-hairline shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+    >
+      <div class="px-6 py-5 bg-void border-b border-hairline text-bone flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-xl font-bold text-bone uppercase">Nocturne Order Bag</h3>
+          <p id="freeShippingHint" class="text-xs text-ember font-medium mt-0.5">
+            Orders above ₦65,000 unlock free Lagos &amp; Abuja delivery
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeBag()"
+          aria-label="Close bag"
+          class="p-2 rounded-xl hover:bg-charcoal text-ash hover:text-bone transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6 bg-graphite">
+        <div id="bagItemsList" class="space-y-3.5"></div>
+
+        <div id="checkoutSection" class="hidden pt-4 border-t border-hairline space-y-4">
+          <h4 class="font-display text-lg font-bold text-bone uppercase">Dispatch Details</h4>
+
+          <div>
+            <label for="deliveryZone" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1.5">
+              Delivery Zone
+            </label>
+            <select
+              id="deliveryZone"
+              onchange="renderBag()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"
+            >
+              <option value="lagos-mainland">Lagos Mainland (₦3,500 • Free above ₦65,000)</option>
+              <option value="lagos-island">Lagos Island / Lekki / Ajah (₦4,500 • Free above ₦65,000)</option>
+              <option value="abuja-nationwide">Abuja &amp; Nationwide Express (₦6,000 • Abuja free above ₦65,000)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="custName" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">
+                Full Name *
+              </label>
+              <input
+                id="custName"
+                type="text"
+                placeholder="David Adeyemi"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"
+              />
+            </div>
+            <div>
+              <label for="custPhone" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">
+                WhatsApp Number *
+              </label>
+              <input
+                id="custPhone"
+                type="tel"
+                placeholder="0803 123 4567"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="custAddress" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">
+              Delivery Address &amp; Landmark *
+            </label>
+            <textarea
+              id="custAddress"
+              rows="2"
+              placeholder="24 Admiralty Way, Lekki Phase 1, Lagos"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"
+            ></textarea>
+          </div>
+
+          <div id="checkoutError" class="hidden p-3 rounded-xl bg-crimson/15 border border-crimson/40 text-crimson text-xs font-semibold"></div>
+        </div>
+      </div>
+
+      <div id="bagFooter" class="hidden px-6 py-5 bg-void border-t border-hairline space-y-3.5">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-ash">
+            <span>Subtotal</span>
+            <span id="bagSubtotal" class="font-mono-tech font-semibold text-bone">₦0</span>
+          </div>
+          <div class="flex justify-between text-ash">
+            <span>Delivery</span>
+            <span id="bagDelivery" class="font-mono-tech font-semibold text-bone">₦3,500</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-bone pt-2 border-t border-hairline">
+            <span>Total Payable</span>
+            <span id="bagTotal" class="font-mono-tech text-ember">₦0</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="submitWhatsAppOrder()"
+          class="w-full py-3.5 px-5 rounded-xl bg-ember hover:bg-emberDark text-void text-sm font-bold tracking-wide transition-colors flex items-center justify-center gap-2 shadow-sm uppercase"
+        >
+          <span>Confirm Order via WhatsApp</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 2: STANDALONE /admin ROUTE (ONLY RENDERED ON /admin OR ?admin)     -->
+  <!-- ======================================================================= -->
+  <div id="adminApp" class="hidden min-h-screen bg-void text-bone">
+    <!-- Dynamically mounted exclusively when on /admin route -->
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 bg-charcoal text-ember border border-hairline text-xs sm:text-sm font-semibold px-5 py-3 rounded-xl shadow-nocturne"
+  >
+    Added to your bag
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SHARED LIVE DATA LAYER (localStorage) & ROUTE DETECTION
+    // =========================================================================
+    const VENDOR_WHATSAPP = '2348000000000';
+    const FREE_DELIVERY_THRESHOLD = 65000;
+    const FALLBACK_PHOTO = 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=85';
+
+    const STORAGE_KEYS = {
+      products: 'ns_nocturne_archive_products_v2',
+      reviews: 'ns_nocturne_archive_reviews_v2',
+      bag: 'ns_nocturne_archive_bag_v2',
+      credentials: 'ns_nocturne_archive_auth_creds_v2',
+      session: 'ns_nocturne_archive_session_v2'
+    };
+
+    const DEFAULT_ADMIN_CREDS = {
+      email: 'owner@nocturnesupply.com',
+      passwordHash: '' // Computed dynamically via SHA-256 of 'nocturne2026' on first run
+    };
+
+    // STRICTLY OBJECT-ONLY STANDALONE PRODUCT PHOTOGRAPHY (ZERO MODELS OR MANNEQUINS)
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 101,
+        sku: 'NS-TOP-01',
+        name: 'Boxy Thermal Waffle Tee',
+        category: 'Tees & Tops',
+        price: 32000,
+        specTag: '360 GSM Waffle Knit • Drop Shoulder',
+        sizes: ['S', 'M', 'L', 'XL'],
+        stock: 'In Stock',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=85',
+        description: 'Structured boxy tee knitted from heavyweight 360 GSM combed cotton waffle with a dense 1x1 ribbed collar, cropped torso drape, and garment-dyed charcoal wash.',
+        materialDetails: '100% Combed Waffle Cotton • Pre-shrunk enzyme wash • Double-needle hems'
+      },
+      {
+        id: 102,
+        sku: 'NS-TOP-02',
+        name: 'Cropped Technical Ripstop Overshirt',
+        category: 'Tees & Tops',
+        price: 54000,
+        specTag: 'Water-Repellent Nylon • Two-Way Zip',
+        sizes: ['S', 'M', 'L', 'XL'],
+        stock: 'In Stock',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85',
+        description: 'Lightweight utility overshirt cut from matte micro-ripstop nylon with concealed chest bellows pockets, snap cuffs, and a matte gunmetal two-way zipper.',
+        materialDetails: '240 GSM Matte Ripstop Nylon • DWR Finish • Gunmetal Hardware'
+      },
+      {
+        id: 103,
+        sku: 'NS-BTM-03',
+        name: 'Heavyweight French-Terry Cargo Joggers',
+        category: 'Joggers & Denim',
+        price: 46000,
+        specTag: '480 GSM Loopback • Gusseted Pockets',
+        sizes: ['S', 'M', 'L', 'XL'],
+        stock: 'In Stock',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&q=85',
+        description: 'Relaxed tapered cargo joggers built from dense 480 GSM French-terry fleece with articulated knee darts, bellows thigh pockets, and toggle-adjustable ankle cuffs.',
+        materialDetails: '100% Loopback French Terry • Braided Drawcord • Reinforced Bar-Tacks'
+      },
+      {
+        id: 104,
+        sku: 'NS-BTM-04',
+        name: 'Washed Slate Carpenter Jorts',
+        category: 'Joggers & Denim',
+        price: 42000,
+        specTag: '13.5 oz Bull Denim • Below-Knee Cut',
+        sizes: ['30', '32', '34', '36'],
+        stock: 'In Stock',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=900&q=85',
+        description: 'Wide-leg carpenter denim jorts tailored to hit just below the knee, featuring double-front utility panels, hammer loop, and stone-washed charcoal fade.',
+        materialDetails: '13.5 oz 100% Cotton Bull Denim • Triple-Stitched Outseams • YKK Brass Fly'
+      },
+      {
+        id: 105,
+        sku: 'NS-BTM-05',
+        name: 'Raw Selvedge Stacked Baggy Jeans',
+        category: 'Joggers & Denim',
+        price: 62000,
+        specTag: '14.5 oz Japanese Selvedge • Wide Leg',
+        sizes: ['30', '32', '34', '36'],
+        stock: 'Low Stock',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85',
+        description: 'Full-length wide-leg denim engineered to stack cleanly over boots and bulky court sneakers, cut from unwashed 14.5 oz red-line selvedge twill.',
+        materialDetails: '14.5 oz Rope-Dyed Selvedge Denim • Custom Engraved Rivets • 33" Inseam'
+      },
+      {
+        id: 106,
+        sku: 'NS-BTM-06',
+        name: 'Acid-Washed Boxy Jersey Shorts',
+        category: 'Joggers & Denim',
+        price: 34000,
+        specTag: '420 GSM Heavy Jersey • Raw Hem',
+        sizes: ['S', 'M', 'L', 'XL'],
+        stock: 'In Stock',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1565084888279-aca607ecce0c?auto=format&fit=crop&w=900&q=85',
+        description: 'Above-the-knee heavyweight jersey shorts finished with an individual mineral acid wash, deep zippered side pockets, and a clean raw-edge hem.',
+        materialDetails: '420 GSM Ring-Spun Cotton • Concealed Zip Pockets • Elastic Rib Waist'
+      },
+      {
+        id: 107,
+        sku: 'NS-FTW-07',
+        name: 'Monochrome Court Sneakers',
+        category: 'Footwear',
+        price: 78000,
+        specTag: 'Full-Grain Nappa • Stitched Cupsole',
+        sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
+        stock: 'In Stock',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85',
+        description: 'Minimalist low-top court silhouette handcrafted with matte full-grain leather uppers, calfskin lining, waxed cotton laces, and a 360-degree stitched rubber cupsole.',
+        materialDetails: 'Upper: Full-Grain Cowhide • Footbed: Removable Ortho-Foam • Sole: High-Abrasion Rubber'
+      },
+      {
+        id: 108,
+        sku: 'NS-FTW-08',
+        name: 'Lug-Sole Leather Chelsea Boots',
+        category: 'Footwear',
+        price: 94000,
+        specTag: 'Goodyear Welted • Commando Tread',
+        sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
+        stock: 'Low Stock',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=900&q=85',
+        description: 'All-weather Chelsea boot built from oil-tanned matte black leather with heavy-duty elastic side gussets, woven heel pull tabs, and a deep commando lugged outsole.',
+        materialDetails: 'Upper: Oil-Tanned Calf Leather • Construction: Storm Welt • Outsole: Vibram-Style Lug'
+      },
+      {
+        id: 109,
+        sku: 'NS-FTW-09',
+        name: 'Molded Matte EVA Clogs',
+        category: 'Footwear',
+        price: 36000,
+        specTag: 'Dual-Density EVA • Articulated Heel Strap',
+        sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
+        stock: 'In Stock',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=900&q=85',
+        description: 'Sculpted closed-toe recovery clogs molded from shock-absorbing dual-density EVA foam with medial airflow ports, contoured arch support, and a pivoting heel strap.',
+        materialDetails: '100% Closed-Cell Dual-Density EVA • Non-Marking Tread • Waterproof'
+      },
+      {
+        id: 110,
+        sku: 'NS-ESS-10',
+        name: 'Smoked Oud Extrait de Parfum',
+        category: 'Daily Essentials',
+        price: 44000,
+        specTag: '30% Oil Concentration • 12Hr Sillage',
+        sizes: ['50ml', '100ml'],
+        stock: 'In Stock',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85',
+        description: 'A moody nocturnal fragrance blending charred agarwood, black cardamom, dry Atlas cedar, and warm amber resin in a weighted smoked-glass atomizer.',
+        materialDetails: 'Top: Black Cardamom • Heart: Smoked Oud & Vetiver • Base: Amber & Cedarwood'
+      },
+      {
+        id: 111,
+        sku: 'NS-ESS-11',
+        name: 'Matte Volcanic Hair Clay',
+        category: 'Daily Essentials',
+        price: 18500,
+        specTag: 'Firm Dry Hold • Zero Shine',
+        sizes: ['100g Jar'],
+        stock: 'In Stock',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85',
+        description: 'Texturizing kaolin and bentonite clay pomade engineered for pliable all-day hold, natural volume, and effortless water-soluble rinse without residue.',
+        materialDetails: 'Kaolin Clay • Bentonite • Shea Butter • Beeswax • Paraben-Free'
+      }
+    ];
+
+    const DEFAULT_REVIEWS = [
+      {
+        id: 401,
+        author: 'Seyi O.',
+        location: 'Lekki Phase 1 • Size L',
+        productName: 'Boxy Thermal Waffle Tee',
+        rating: 5,
+        text: 'The waffle knit has real structure and the collar sits tight against the neck. Easily my best dark everyday tee.',
+        date: '1 week ago',
+        approved: true,
+        featured: true
+      },
+      {
+        id: 402,
+        author: 'Chuka N.',
+        location: 'Wuse 2, Abuja • Waist 32',
+        productName: 'Washed Slate Carpenter Jorts',
+        rating: 5,
+        text: 'Heavy bull denim with the exact below-knee proportion I wanted. Pairs cleanly with the molded clogs and boots.',
+        date: '2 weeks ago',
+        approved: true,
+        featured: false
+      },
+      {
+        id: 403,
+        author: 'Bola A.',
+        location: 'Ikeja GRA • EU 43',
+        productName: 'Lug-Sole Leather Chelsea Boots',
+        rating: 5,
+        text: 'Solid commando tread and supple matte leather straight out of the box. Delivered in Lagos in under 24 hours.',
+        date: '3 weeks ago',
+        approved: true,
+        featured: false
+      },
+      {
+        id: 404,
+        author: 'Farouk M.',
+        location: 'Yaba • 100ml',
+        productName: 'Smoked Oud Extrait de Parfum',
+        rating: 5,
+        text: 'Deep woody dry-down that lasts all evening on heavy cotton hoodies without feeling overly sweet.',
+        date: 'Just submitted',
+        approved: false,
+        featured: false
+      }
+    ];
+
+    let products = JSON.parse(localStorage.getItem(STORAGE_KEYS.products) || 'null') || structuredClone(DEFAULT_PRODUCTS);
+    let reviews = JSON.parse(localStorage.getItem(STORAGE_KEYS.reviews) || 'null') || structuredClone(DEFAULT_REVIEWS);
+    let bag = JSON.parse(localStorage.getItem(STORAGE_KEYS.bag) || '[]');
+    let selectedCardSizes = {};
+    let activeCategory = 'All';
+    let activeSort = 'featured';
+    let searchQuery = '';
+    let selectedReviewStars = 5;
+    let activeAdminTab = 'products';
+    let pendingConfirmDeleteId = null;
+
+    function persistProducts() {
+      localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+    }
+
+    function persistReviews() {
+      localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(reviews));
+    }
+
+    function formatNaira(amount) {
+      return '₦' + Number(amount).toLocaleString('en-NG');
+    }
+
+    function getProductSizes(product) {
+      if (Array.isArray(product.sizes) && product.sizes.length) return product.sizes;
+      return ['One Size'];
+    }
+
+    function getSelectedSizeForProduct(product) {
+      const sizes = getProductSizes(product);
+      if (!selectedCardSizes[product.id] || !sizes.includes(selectedCardSizes[product.id])) {
+        selectedCardSizes[product.id] = sizes[0];
+      }
+      return selectedCardSizes[product.id];
+    }
+
+    function selectCardSize(productId, size) {
+      selectedCardSizes[productId] = size;
+      renderCatalog();
+    }
+
+    function syncHeroSpotlight() {
+      const featured = products.find(p => p.featured) || products[0];
+      if (!featured) return;
+      const sizesList = getProductSizes(featured).join(', ');
+      document.getElementById('heroImage').src = featured.image || FALLBACK_PHOTO;
+      document.getElementById('heroImage').alt = featured.name;
+      document.getElementById('heroSpotlightSku').textContent = featured.sku || `NS-0${featured.id}`;
+      document.getElementById('heroSpotlightTitle').textContent = featured.name;
+      document.getElementById('heroSpotlightSub').textContent = `${featured.category} • ${sizesList}`;
+      const btn = document.getElementById('heroSpotlightBtn');
+      if (featured.stock === 'Sold Out') {
+        btn.textContent = 'Sold Out';
+        btn.disabled = true;
+        btn.className = 'shrink-0 px-4 py-2.5 rounded-xl bg-charcoal text-ash font-mono-tech text-xs font-bold cursor-not-allowed border border-hairline';
+      } else {
+        btn.textContent = `Select Size • ${formatNaira(featured.price)}`;
+        btn.disabled = false;
+        btn.className = 'shrink-0 px-4 py-2.5 rounded-xl bg-ember hover:bg-emberDark text-void font-mono-tech text-xs font-bold transition-colors shadow-sm';
+      }
+    }
+
+    function openHeroFeaturedQuickView() {
+      const featured = products.find(p => p.featured) || products[0];
+      if (featured) openQuickView(featured.id);
+    }
+
+    // Route check for isolated /admin backoffice
+    function isAdminRoute() {
+      const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash.toLowerCase();
+      return path.endsWith('/admin') || params.has('admin') || hash === '#/admin' || hash === '#admin';
+    }
+
+    function getStorefrontUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('admin');
+      url.hash = '';
+      if (url.pathname.toLowerCase().endsWith('/admin')) {
+        url.pathname = url.pathname.replace(/\/admin\/?$/i, '/');
+      }
+      return url.toString();
+    }
+
+    // =========================================================================
+    // 2. CUSTOMER STOREFRONT LOGIC (PURE SHOPPER EXPERIENCE)
+    // =========================================================================
+    function getStockBadgeMarkup(stock) {
+      if (stock === 'Sold Out') {
+        return `<span class="px-2.5 py-1 rounded-lg bg-void/90 border border-hairline text-ash font-mono-tech text-[10px] font-bold uppercase">Sold Out</span>`;
+      }
+      if (stock === 'Low Stock') {
+        return `<span class="px-2.5 py-1 rounded-lg bg-crimson text-white font-mono-tech text-[10px] font-bold uppercase">Low Stock</span>`;
+      }
+      return `<span class="px-2.5 py-1 rounded-lg bg-void/90 border border-emeraldPop/40 text-emeraldPop font-mono-tech text-[10px] font-bold uppercase">In Stock</span>`;
+    }
+
+    function handleSortChange(val) {
+      activeSort = val;
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      let filtered = products.filter(product => {
+        const matchesCat = activeCategory === 'All' || product.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery =
+          !q ||
+          product.name.toLowerCase().includes(q) ||
+          (product.sku && product.sku.toLowerCase().includes(q)) ||
+          product.category.toLowerCase().includes(q) ||
+          (product.specTag && product.specTag.toLowerCase().includes(q)) ||
+          (product.materialDetails && product.materialDetails.toLowerCase().includes(q)) ||
+          product.description.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (activeSort === 'price-asc') {
+        filtered = [...filtered].sort((a, b) => Number(a.price) - Number(b.price));
+      } else if (activeSort === 'price-desc') {
+        filtered = [...filtered].sort((a, b) => Number(b.price) - Number(a.price));
+      } else {
+        filtered = [...filtered].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map(product => {
+          const isSoldOut = product.stock === 'Sold Out';
+          const sizes = getProductSizes(product);
+          const chosenSize = getSelectedSizeForProduct(product);
+
+          const sizeButtonsHtml = sizes
+            .map(sz => {
+              const active = sz === chosenSize;
+              return `
+                <button
+                  type="button"
+                  onclick="selectCardSize(${product.id}, '${sz.replace(/'/g, "\\'")}')"
+                  class="px-2.5 py-1 rounded-lg font-mono-tech text-[11px] font-semibold border transition-colors ${
+                    active
+                      ? 'bg-ember text-void border-ember font-bold'
+                      : 'bg-void text-ash border-hairline hover:border-ember/50 hover:text-bone'
+                  }"
+                >
+                  ${sz}
+                </button>
+              `;
+            })
+            .join('');
+
+          return `
+        <article class="group bg-graphite rounded-3xl border border-hairline overflow-hidden shadow-card hover:shadow-nocturne hover:border-ember/50 transition-all duration-300 flex flex-col">
+          <!-- Standalone Product-Only Photo Frame -->
+          <div class="relative aspect-[4/3] bg-charcoal overflow-hidden cursor-pointer border-b border-hairline" onclick="openQuickView(${product.id})">
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              onerror="this.onerror=null; this.src='${FALLBACK_PHOTO}';"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${isSoldOut ? 'opacity-60 grayscale-[40%]' : ''}"
+            />
+            <div class="absolute top-3.5 left-3.5 flex items-center gap-1.5">
+              ${getStockBadgeMarkup(product.stock)}
+              ${product.featured ? '<span class="px-2.5 py-1 rounded-lg bg-ember text-void font-mono-tech text-[10px] font-bold uppercase shadow-xs">Archive Pick</span>' : ''}
+            </div>
+            <span class="absolute top-3.5 right-3.5 px-2 py-0.5 rounded-md bg-void/85 border border-hairline font-mono-tech text-[10px] text-ash">
+              ${product.sku || 'NS-ARC'}
+            </span>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); openQuickView(${product.id})"
+              class="absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-xl bg-void/90 border border-hairline text-bone text-[11px] font-bold opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-xs hover:border-ember"
+            >
+              Inspect Piece
+            </button>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5 bg-graphite">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs mb-2">
+                <span class="font-mono-tech font-bold text-ash uppercase">${product.category}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-charcoal border border-hairline text-ember font-mono-tech text-[11px] font-semibold truncate">${product.specTag || 'Archive Spec'}</span>
+              </div>
+              <h3
+                onclick="openQuickView(${product.id})"
+                class="font-display text-xl font-bold text-bone group-hover:text-ember transition-colors cursor-pointer leading-snug"
+              >
+                ${product.name}
+              </h3>
+              <p class="text-xs sm:text-sm text-ash mt-1.5 line-clamp-2 leading-relaxed">
+                ${product.description}
+              </p>
+
+              <!-- Interactive Size / Volume Selector -->
+              <div class="mt-4">
+                <span class="block font-mono-tech text-[10px] uppercase tracking-wider text-ash mb-1.5">Select Size: <strong class="text-bone">${chosenSize}</strong></span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${sizeButtonsHtml}
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-hairline flex items-center justify-between gap-3">
+              <div>
+                <span class="block font-mono-tech text-[10px] uppercase text-ash">Archive Price</span>
+                <span class="font-mono-tech text-xl font-bold text-bone">${formatNaira(product.price)}</span>
+              </div>
+              ${
+                isSoldOut
+                  ? `<button type="button" disabled class="px-5 py-2.5 rounded-xl bg-charcoal border border-hairline text-ash text-xs sm:text-sm font-bold cursor-not-allowed">Sold Out</button>`
+                  : `<button type="button" onclick="addToBag(${product.id}, '${chosenSize.replace(/'/g, "\\'")}')" class="px-5 py-2.5 rounded-xl bg-ember hover:bg-emberDark text-void text-xs sm:text-sm font-bold transition-colors shadow-xs">+ Add (${chosenSize})</button>`
+              }
+            </div>
+          </div>
+        </article>
+      `;
+        })
+        .join('');
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-cat') === category;
+        btn.className = isSelected
+          ? 'cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ember text-void shadow-xs transition-colors whitespace-nowrap'
+          : 'cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-graphite text-bone border border-hairline hover:border-ember/50 transition-colors whitespace-nowrap';
+      });
+      renderCatalog();
+    }
+
+    function toggleSearchBar() {
+      const bar = document.getElementById('searchBarContainer');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('searchInput').focus();
+      }
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      searchQuery = '';
+      activeSort = 'featured';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'featured';
+      setCategory('All');
+    }
+
+    function openQuickView(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const modal = document.getElementById('quickViewModal');
+      const content = document.getElementById('quickViewContent');
+      const isSoldOut = product.stock === 'Sold Out';
+      const sizes = getProductSizes(product);
+      const chosenSize = getSelectedSizeForProduct(product);
+
+      const renderModalBody = (activeSz) => {
+        const sizePills = sizes
+          .map(
+            sz => `
+            <button
+              type="button"
+              onclick="selectCardSize(${product.id}, '${sz.replace(/'/g, "\\'")}'); openQuickView(${product.id});"
+              class="px-3 py-1.5 rounded-xl font-mono-tech text-xs font-bold border transition-colors ${
+                sz === activeSz
+                  ? 'bg-ember text-void border-ember'
+                  : 'bg-void text-ash border-hairline hover:border-ember/50 hover:text-bone'
+              }"
+            >
+              ${sz}
+            </button>
+          `
+          )
+          .join('');
+
+        content.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="aspect-square md:aspect-auto bg-charcoal relative border-b md:border-b-0 md:border-r border-hairline">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                onerror="this.onerror=null; this.src='${FALLBACK_PHOTO}';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5 bg-graphite">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-tech text-xs uppercase tracking-widest text-ember font-bold">${product.sku || 'NS-ARC'} • ${product.stock}</span>
+                  <button type="button" onclick="closeQuickView()" class="p-1.5 rounded-xl hover:bg-charcoal text-ash hover:text-bone">✕</button>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-bone mt-2">${product.name}</h3>
+                <p class="font-mono-tech text-xl font-bold text-ember mt-1">${formatNaira(product.price)}</p>
+                <p class="text-sm text-ash mt-3 leading-relaxed">${product.description}</p>
+
+                <div class="mt-4">
+                  <span class="block font-mono-tech text-[11px] uppercase tracking-wider font-bold text-ash mb-2">Choose Size / Volume: <span class="text-ember">${activeSz}</span></span>
+                  <div class="flex flex-wrap gap-2">${sizePills}</div>
+                </div>
+
+                <div class="mt-4 p-3.5 rounded-2xl bg-void border border-hairline">
+                  <span class="block font-mono-tech text-[10px] uppercase tracking-wider font-bold text-ash">Fabric, Construction &amp; Notes</span>
+                  <p class="text-xs text-bone mt-1">${product.materialDetails || product.specTag || 'Nocturne archive standard'}</p>
+                </div>
+              </div>
+              ${
+                isSoldOut
+                  ? `<button type="button" disabled class="w-full py-3.5 rounded-xl bg-charcoal border border-hairline text-ash text-sm font-bold cursor-not-allowed">Currently Sold Out</button>`
+                  : `<button type="button" onclick="addToBag(${product.id}, '${activeSz.replace(/'/g, "\\'")}'); closeQuickView();" class="w-full py-3.5 rounded-xl bg-ember hover:bg-emberDark text-void font-mono-tech text-sm font-bold transition-colors uppercase">Add Size ${activeSz} — ${formatNaira(product.price)}</button>`
+              }
+            </div>
+          </div>
+        `;
+      };
+
+      renderModalBody(chosenSize);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('quickViewModal').addEventListener('click', e => {
+      if (e.target.id === 'quickViewModal') closeQuickView();
+    });
+
+    function renderStars(count) {
+      return '★'.repeat(count) + '<span class="text-hairline">' + '★'.repeat(5 - count) + '</span>';
+    }
+
+    function renderStorefrontReviews() {
+      const grid = document.getElementById('reviewsGrid');
+      const summaryBar = document.getElementById('reviewSummaryBar');
+      const visibleReviews = reviews.filter(r => r.approved);
+
+      if (visibleReviews.length === 0) {
+        summaryBar.innerHTML = '<span>No published reviews yet — share your fit &amp; rotation notes.</span>';
+        grid.innerHTML = `
+          <div class="md:col-span-3 text-center py-12 bg-void rounded-3xl border border-hairline">
+            <p class="font-display text-2xl font-bold text-bone">Awaiting First Buyer Review</p>
+            <p class="text-xs sm:text-sm text-ash mt-1">Be the first to review our tees, cargo joggers, denim, footwear, or daily essentials.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const avg = (visibleReviews.reduce((acc, r) => acc + Number(r.rating), 0) / visibleReviews.length).toFixed(1);
+      summaryBar.innerHTML = `
+        <span class="text-ember font-mono-tech font-bold text-base">${avg} / 5.0</span>
+        <span class="text-ember tracking-wider">${renderStars(Math.round(avg))}</span>
+        <span>• Based on ${visibleReviews.length} verified ${visibleReviews.length === 1 ? 'review' : 'reviews'}</span>
+      `;
+
+      const sorted = [...visibleReviews].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+      grid.innerHTML = sorted
+        .map(
+          rev => `
+        <article class="p-6 rounded-3xl bg-void border ${rev.featured ? 'border-ember/70 ring-1 ring-ember/20' : 'border-hairline'} shadow-card flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-ember text-sm tracking-wider">${renderStars(rev.rating)}</div>
+              ${
+                rev.featured
+                  ? '<span class="px-2.5 py-0.5 rounded-md bg-ember text-void font-mono-tech text-[10px] font-bold uppercase tracking-wider">Top Pick</span>'
+                  : '<span class="font-mono-tech text-[11px] text-emeraldPop font-semibold">✓ Verified Order</span>'
+              }
+            </div>
+            <p class="text-sm text-bone/90 leading-relaxed">“${rev.text}”</p>
+          </div>
+
+          <div class="pt-4 border-t border-hairline">
+            <p class="font-display text-lg font-bold text-bone leading-tight">${rev.author}</p>
+            <p class="text-xs text-ash mt-0.5">${rev.location || 'Verified Buyer'}</p>
+            <p class="font-mono-tech text-[11px] text-ember font-semibold mt-1.5">Piece: ${rev.productName}</p>
+          </div>
+        </article>
+      `
+        )
+        .join('');
+    }
+
+    function openReviewModal() {
+      const select = document.getElementById('revProduct');
+      select.innerHTML = products.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
+      setReviewRating(5);
+      document.getElementById('reviewModal').classList.remove('hidden');
+      document.getElementById('reviewModal').classList.add('flex');
+    }
+
+    function closeReviewModal() {
+      document.getElementById('reviewModal').classList.add('hidden');
+      document.getElementById('reviewModal').classList.remove('flex');
+    }
+
+    function setReviewRating(stars) {
+      selectedReviewStars = stars;
+      const labels = {
+        1: '1.0 — Below Expectations',
+        2: '2.0 — Fair',
+        3: '3.0 — Solid Quality',
+        4: '4.0 — Great Fit',
+        5: '5.0 — Heavyweight & True to Fit'
+      };
+      document.getElementById('starPickerLabel').textContent = labels[stars];
+      document.querySelectorAll('.star-pick').forEach(btn => {
+        const val = Number(btn.getAttribute('data-star'));
+        btn.className = val <= stars
+          ? 'star-pick text-2xl text-ember focus:outline-none transition-transform hover:scale-110'
+          : 'star-pick text-2xl text-hairline focus:outline-none transition-transform hover:scale-110';
+      });
+    }
+
+    function submitCustomerReview(e) {
+      e.preventDefault();
+      const author = document.getElementById('revName').value.trim();
+      const location = document.getElementById('revLocation').value.trim();
+      const productName = document.getElementById('revProduct').value;
+      const text = document.getElementById('revText').value.trim();
+
+      if (!author || !text) return;
+
+      reviews.unshift({
+        id: Date.now(),
+        author,
+        location: location || 'Verified Buyer',
+        productName,
+        rating: selectedReviewStars,
+        text,
+        date: 'Just submitted',
+        approved: false,
+        featured: false
+      });
+
+      persistReviews();
+      document.getElementById('customerReviewForm').reset();
+      closeReviewModal();
+      showToast('Review submitted for team verification!');
+    }
+
+    // =========================================================================
+    // 3. SHOPPING BAG (SIZE-AWARE) & WHATSAPP CHECKOUT
+    // =========================================================================
+    function saveBag() {
+      localStorage.setItem(STORAGE_KEYS.bag, JSON.stringify(bag));
+      updateBagBadge();
+    }
+
+    function updateBagBadge() {
+      const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('bagCountBadge');
+      if (badge) badge.textContent = totalQty;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    function addToBag(productId, chosenSize) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod || prod.stock === 'Sold Out') {
+        showToast('This piece is currently sold out');
+        return;
+      }
+      const size = chosenSize || getSelectedSizeForProduct(prod);
+      const existing = bag.find(item => item.id === productId && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ id: productId, size, qty: 1 });
+      }
+      saveBag();
+      renderBag();
+      showToast(`Added ${prod.name} (${size}) to bag`);
+    }
+
+    function updateQty(productId, size, delta) {
+      const item = bag.find(i => i.id === productId && i.size === size);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        bag = bag.filter(i => !(i.id === productId && i.size === size));
+      }
+      saveBag();
+      renderBag();
+    }
+
+    function removeItem(productId, size) {
+      bag = bag.filter(i => !(i.id === productId && i.size === size));
+      saveBag();
+      renderBag();
+    }
+
+    function openBag() {
+      renderBag();
+      document.getElementById('bagBackdrop').classList.remove('hidden');
+      document.getElementById('bagDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeBag() {
+      document.getElementById('bagBackdrop').classList.add('hidden');
+      document.getElementById('bagDrawer').classList.add('translate-x-full');
+    }
+
+    function getDeliveryFee(subtotal) {
+      const zone = document.getElementById('deliveryZone').value;
+      if (subtotal === 0) return 0;
+      if (subtotal >= FREE_DELIVERY_THRESHOLD) return 0;
+      if (zone === 'lagos-mainland') return 3500;
+      if (zone === 'lagos-island') return 4500;
+      return 6000;
+    }
+
+    function renderBag() {
+      const listEl = document.getElementById('bagItemsList');
+      const checkoutSec = document.getElementById('checkoutSection');
+      const footerEl = document.getElementById('bagFooter');
+      const hintEl = document.getElementById('freeShippingHint');
+
+      if (bag.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-14 px-4 bg-void rounded-2xl border border-hairline">
+            <p class="font-display text-xl font-bold text-bone uppercase">Your Nocturne bag is empty</p>
+            <p class="text-xs text-ash mt-1.5">Add tees, cargo joggers, carpenter jorts, selvedge denim, footwear, or essentials.</p>
+            <button type="button" onclick="closeBag()" class="mt-5 px-6 py-2.5 rounded-xl bg-ember text-void text-xs font-bold uppercase">
+              Browse Archive
+            </button>
+          </div>
+        `;
+        checkoutSec.classList.add('hidden');
+        footerEl.classList.add('hidden');
+        hintEl.textContent = 'Orders above ₦65,000 unlock free Lagos & Abuja delivery';
+        return;
+      }
+
+      checkoutSec.classList.remove('hidden');
+      footerEl.classList.remove('hidden');
+
+      let subtotal = 0;
+      listEl.innerHTML = bag
+        .map(entry => {
+          const product = products.find(p => p.id === entry.id);
+          if (!product) return '';
+          const lineTotal = product.price * entry.qty;
+          subtotal += lineTotal;
+          const sizeLabel = entry.size || 'One Size';
+          const escapedSize = sizeLabel.replace(/'/g, "\\'");
+          return `
+            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-void border border-hairline">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                onerror="this.onerror=null; this.src='${FALLBACK_PHOTO}';"
+                class="w-16 h-16 rounded-xl object-cover border border-hairline shrink-0 bg-charcoal"
+              />
+              <div class="min-w-0 flex-1">
+                <h4 class="font-display text-base font-bold text-bone truncate">${product.name}</h4>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span class="px-2 py-0.5 rounded-md bg-charcoal border border-hairline text-ember font-mono-tech text-[10px] font-bold">Size: ${sizeLabel}</span>
+                  <span class="font-mono-tech text-xs text-ash">${formatNaira(product.price)}</span>
+                </div>
+                <div class="flex items-center gap-2 mt-2">
+                  <button type="button" onclick="updateQty(${product.id}, '${escapedSize}', -1)" class="w-7 h-7 rounded-lg border border-hairline bg-charcoal hover:bg-ember hover:text-void hover:border-ember text-bone text-sm font-bold">−</button>
+                  <span class="font-mono-tech text-xs font-bold w-5 text-center text-bone">${entry.qty}</span>
+                  <button type="button" onclick="updateQty(${product.id}, '${escapedSize}', 1)" class="w-7 h-7 rounded-lg border border-hairline bg-charcoal hover:bg-ember hover:text-void hover:border-ember text-bone text-sm font-bold">+</button>
+                </div>
+              </div>
+              <div class="text-right flex flex-col items-end justify-between self-stretch">
+                <button type="button" onclick="removeItem(${product.id}, '${escapedSize}')" class="text-[11px] font-semibold text-ash hover:text-crimson">Remove</button>
+                <span class="font-mono-tech text-sm font-bold text-bone">${formatNaira(lineTotal)}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const deliveryFee = getDeliveryFee(subtotal);
+      const total = subtotal + deliveryFee;
+
+      if (subtotal >= FREE_DELIVERY_THRESHOLD) {
+        hintEl.textContent = '✓ Free delivery unlocked on this order!';
+      } else {
+        const diff = FREE_DELIVERY_THRESHOLD - subtotal;
+        hintEl.textContent = `Add ${formatNaira(diff)} more for complimentary delivery`;
+      }
+
+      document.getElementById('bagSubtotal').textContent = formatNaira(subtotal);
+      document.getElementById('bagDelivery').textContent = deliveryFee === 0 ? 'FREE' : formatNaira(deliveryFee);
+      document.getElementById('bagTotal').textContent = formatNaira(total);
+    }
+
+    function submitWhatsAppOrder() {
+      const errorBox = document.getElementById('checkoutError');
+      errorBox.classList.add('hidden');
+      if (bag.length === 0) return;
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const zoneSelect = document.getElementById('deliveryZone');
+      const zoneLabel = zoneSelect.options[zoneSelect.selectedIndex].text.split(' (')[0];
+
+      const cleanDigits = phone.replace(/[\s\-()]/g, '');
+      const validNgPhone = /^(\+?234|0)[789][01]\d{8}$/.test(cleanDigits);
+
+      if (!name || name.length < 2) {
+        errorBox.textContent = 'Please enter your full name for delivery.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      if (!validNgPhone) {
+        errorBox.textContent = 'Please enter a valid Nigerian WhatsApp number (e.g., 0803 123 4567 or +2348031234567).';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      if (!address || address.length < 5) {
+        errorBox.textContent = 'Please provide your delivery address and nearest landmark.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      let subtotal = 0;
+      const lines = bag.map(entry => {
+        const p = products.find(prod => prod.id === entry.id);
+        if (!p) return '';
+        const lineTotal = p.price * entry.qty;
+        subtotal += lineTotal;
+        const sizeLabel = entry.size || 'One Size';
+        return `• ${entry.qty}x ${p.name} [Size: ${sizeLabel}] — ${formatNaira(lineTotal)}`;
+      }).filter(Boolean);
+
+      const deliveryFee = getDeliveryFee(subtotal);
+      const total = subtotal + deliveryFee;
+
+      const message = [
+        `*NEW ORDER — NOCTURNE SUPPLY*`,
+        ``,
+        `*Customer:* ${name}`,
+        `*Phone:* ${phone}`,
+        `*Zone:* ${zoneLabel}`,
+        `*Address:* ${address}`,
+        ``,
+        `*Items Ordered:*`,
+        ...lines,
+        ``,
+        `*Subtotal:* ${formatNaira(subtotal)}`,
+        `*Delivery:* ${deliveryFee === 0 ? 'FREE' : formatNaira(deliveryFee)}`,
+        `*Total Payable:* ${formatNaira(total)}`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 4. DEDICATED /admin ROUTE (STANDALONE LOGIN & MANAGEMENT PORTAL)
+    // =========================================================================
+    async function sha256Hex(plainText) {
+      if (window.crypto && window.crypto.subtle) {
+        const encoded = new TextEncoder().encode(plainText);
+        const hashBuffer = await window.crypto.subtle.digest('SHA-256', encoded);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      let h1 = 0xdeadbeef;
+      let h2 = 0x41c6ce57;
+      for (let i = 0; i < plainText.length; i++) {
+        const ch = plainText.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(16, '0');
+    }
+
+    async function getAdminCredentials() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.credentials) || 'null');
+      if (saved && saved.email && saved.passwordHash) return saved;
+      const computedDefaultHash = await sha256Hex('nocturne2026');
+      const initial = { email: DEFAULT_ADMIN_CREDS.email, passwordHash: computedDefaultHash };
+      localStorage.setItem(STORAGE_KEYS.credentials, JSON.stringify(initial));
+      return initial;
+    }
+
+    function renderAdminApp() {
+      const adminContainer = document.getElementById('adminApp');
+      const isLoggedIn = sessionStorage.getItem(STORAGE_KEYS.session) === 'authenticated';
+
+      if (!isLoggedIn) {
+        renderAdminLoginScreen(adminContainer);
+      } else {
+        renderAdminDashboardScreen(adminContainer);
+      }
+    }
+
+    function renderAdminLoginScreen(container) {
+      const storefrontHref = getStorefrontUrl();
+      container.innerHTML = `
+        <div class="min-h-screen flex flex-col justify-between px-4 py-8 sm:px-6 bg-void">
+          <div class="max-w-md w-full mx-auto">
+            <a href="${storefrontHref}" class="inline-flex items-center gap-2 text-xs font-bold text-ash hover:text-ember transition-colors">
+              <span>← Return to Public Storefront</span>
+            </a>
+          </div>
+
+          <div class="max-w-md w-full mx-auto my-auto py-8">
+            <div class="bg-graphite border border-hairline rounded-3xl p-7 sm:p-9 shadow-nocturne space-y-6 animate-fade-up">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-charcoal border border-hairline text-ember flex items-center justify-center font-display text-sm font-bold">NS</span>
+                  <span class="font-mono-tech text-xs uppercase tracking-[0.18em] text-ember font-bold">Nocturne Supply Backoffice</span>
+                </div>
+                <h1 class="font-display text-3xl font-bold text-bone uppercase">Store Manager Sign In</h1>
+                <p class="text-xs text-ash leading-relaxed">
+                  Authorized merchant portal. Sign in to manage tees, joggers, denim, footwear, daily essentials, sizing options, stock status, and reviews.
+                </p>
+              </div>
+
+              <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                  <label for="adminLoginEmail" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1.5">
+                    Manager Email or Username
+                  </label>
+                  <input
+                    id="adminLoginEmail"
+                    type="text"
+                    required
+                    autocomplete="username"
+                    placeholder="owner@nocturnesupply.com"
+                    class="w-full px-4 py-3 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"
+                  />
+                </div>
+
+                <div>
+                  <label for="adminLoginPassword" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1.5">
+                    Password
+                  </label>
+                  <input
+                    id="adminLoginPassword"
+                    type="password"
+                    required
+                    autocomplete="current-password"
+                    placeholder="••••••••••••"
+                    class="w-full px-4 py-3 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"
+                  />
+                </div>
+
+                <p id="adminLoginError" class="hidden text-xs text-crimson font-semibold bg-crimson/15 border border-crimson/40 px-3.5 py-2.5 rounded-xl">
+                  Invalid email/username or password. Please verify your credentials.
+                </p>
+
+                <button
+                  type="submit"
+                  class="w-full py-3.5 rounded-xl bg-ember hover:bg-emberDark text-void text-sm font-bold tracking-wide transition-colors shadow-sm uppercase"
+                >
+                  Sign In to Dashboard
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="max-w-md w-full mx-auto text-center font-mono-tech text-[11px] text-ash">
+            NOCTURNE SUPPLY MERCHANT CONSOLE
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('adminLoginEmail').value.trim().toLowerCase();
+      const passwordInput = document.getElementById('adminLoginPassword').value;
+      const errorEl = document.getElementById('adminLoginError');
+
+      const creds = await getAdminCredentials();
+      const enteredHash = await sha256Hex(passwordInput);
+
+      if (emailInput === creds.email.toLowerCase() && enteredHash === creds.passwordHash) {
+        sessionStorage.setItem(STORAGE_KEYS.session, 'authenticated');
+        renderAdminApp();
+        showToast('Signed in to Store Manager Dashboard');
+      } else {
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function handleAdminLogout() {
+      sessionStorage.removeItem(STORAGE_KEYS.session);
+      renderAdminApp();
+      showToast('Logged out of Store Manager Dashboard');
+    }
+
+    function renderAdminDashboardScreen(container) {
+      const storefrontHref = getStorefrontUrl();
+      const pendingCount = reviews.filter(r => !r.approved).length;
+
+      container.innerHTML = `
+        <!-- Top Admin Navigation Header -->
+        <header class="sticky top-0 z-30 bg-graphite text-bone border-b border-hairline">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-charcoal border border-hairline text-ember flex items-center justify-center font-display text-base font-bold">NS</span>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-display text-xl font-bold text-bone uppercase">Nocturne <span class="text-ember">/</span> Supply</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-ember text-void font-mono-tech text-[10px] font-bold uppercase tracking-wider">Admin</span>
+                </div>
+                <p class="text-xs text-ash">Streetwear, Footwear, Essentials &amp; Reviews Console</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                href="${storefrontHref}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl border border-hairline bg-charcoal hover:border-ember text-xs sm:text-sm font-bold text-bone transition-colors"
+              >
+                View Live Store ↗
+              </a>
+              <button
+                type="button"
+                onclick="handleAdminLogout()"
+                class="px-4 py-2 rounded-xl bg-ember hover:bg-emberDark text-void text-xs sm:text-sm font-bold transition-colors"
+              >
+                Log Out
+              </button>
+            </div>
+          </div>
+
+          <!-- Standalone Admin Navigation Tabs -->
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto no-scrollbar bg-void text-bone border-t border-hairline">
+            <button
+              type="button"
+              onclick="switchAdminTab('products')"
+              class="px-5 py-3.5 text-xs sm:text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${
+                activeAdminTab === 'products'
+                  ? 'border-ember text-ember'
+                  : 'border-transparent text-ash hover:text-bone'
+              }"
+            >
+              Inventory &amp; Sizes (${products.length})
+            </button>
+            <button
+              type="button"
+              onclick="switchAdminTab('reviews')"
+              class="px-5 py-3.5 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
+                activeAdminTab === 'reviews'
+                  ? 'border-ember text-ember'
+                  : 'border-transparent text-ash hover:text-bone'
+              }"
+            >
+              <span>Customer Reviews (${reviews.length})</span>
+              ${
+                pendingCount > 0
+                  ? `<span class="px-2 py-0.5 rounded-md bg-crimson text-white font-mono-tech text-[10px] font-bold">${pendingCount} Pending</span>`
+                  : ''
+              }
+            </button>
+            <button
+              type="button"
+              onclick="switchAdminTab('security')"
+              class="px-5 py-3.5 text-xs sm:text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${
+                activeAdminTab === 'security'
+                  ? 'border-ember text-ember'
+                  : 'border-transparent text-ash hover:text-bone'
+              }"
+            >
+              Security &amp; Access
+            </button>
+          </div>
+        </header>
+
+        <!-- Standalone Admin Main Workspace -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+          <div id="adminTabContent"></div>
+        </main>
+      `;
+
+      renderActiveAdminTabContent();
+    }
+
+    function switchAdminTab(tabName) {
+      activeAdminTab = tabName;
+      renderAdminApp();
+    }
+
+    function renderActiveAdminTabContent() {
+      const target = document.getElementById('adminTabContent');
+      if (!target) return;
+
+      if (activeAdminTab === 'products') {
+        renderAdminProductsTab(target);
+      } else if (activeAdminTab === 'reviews') {
+        renderAdminReviewsTab(target);
+      } else if (activeAdminTab === 'security') {
+        renderAdminSecurityTab(target);
+      }
+    }
+
+    function renderAdminProductsTab(target) {
+      target.innerHTML = `
+        <div class="space-y-8">
+          <!-- Add / Edit Product Card -->
+          <div class="bg-graphite rounded-3xl border border-hairline p-6 sm:p-8 shadow-card">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <h2 id="productFormHeading" class="font-display text-2xl sm:text-3xl font-bold text-bone uppercase">Add New Piece to Archive</h2>
+                <p class="text-xs text-ash mt-0.5">Use standalone object-only product photography (zero models or mannequins). Updates sync live to the storefront.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  id="cancelEditProdBtn"
+                  onclick="resetProductForm()"
+                  class="hidden px-4 py-2 rounded-xl bg-charcoal text-xs font-bold text-bone border border-hairline"
+                >
+                  Cancel Edit
+                </button>
+                <button
+                  type="button"
+                  onclick="resetDemoData()"
+                  class="px-4 py-2 rounded-xl border border-hairline bg-void hover:border-ember text-xs font-bold text-ash hover:text-bone transition-colors"
+                >
+                  Restore Default Catalog
+                </button>
+              </div>
+            </div>
+
+            <form id="adminProductForm" onsubmit="saveAdminProduct(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+              <input type="hidden" id="editProductId" value="" />
+
+              <div class="md:col-span-4">
+                <label class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">Piece Name *</label>
+                <input id="prodName" type="text" required placeholder="e.g. Heavyweight Zip Hoodie" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember" />
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">SKU Code</label>
+                <input id="prodSku" type="text" placeholder="NS-TOP-12" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline font-mono-tech text-sm text-bone focus:outline-none focus:border-ember" />
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">Category *</label>
+                <select id="prodCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember">
+                  <option value="Tees & Tops">Tees &amp; Tops</option>
+                  <option value="Joggers & Denim">Joggers &amp; Denim</option>
+                  <option value="Footwear">Footwear</option>
+                  <option value="Daily Essentials">Daily Essentials</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">Price (₦) *</label>
+                <input id="prodPrice" type="number" min="500" step="100" required placeholder="48000" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline font-mono-tech text-sm text-bone focus:outline-none focus:border-ember" />
+              </div>
+
+              <div class="md:col-span-4">
+                <label class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">Available Sizes (Comma-Separated) *</label>
+                <input id="prodSizes" type="text" required placeholder="S, M, L, XL or 30, 32, 34 or EU 41, EU 42" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline font-mono-tech text-sm text-bone focus:outline-none focus:border-ember" />
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">Stock Status *</label>
+                <select id="prodStock" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember">
+                  <option value="In Stock">In Stock</option>
+                  <option value="Low Stock">Low Stock</option>
+                  <option value="Sold Out">Sold Out</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">Key Spec Tag</label>
+                <input id="prodSpecTag" type="text" placeholder="e.g. 480 GSM Fleece • Boxy Fit" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember" />
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">Material / Care Specs</label>
+                <input id="prodMaterial" type="text" placeholder="e.g. 100% Combed Ring-Spun Cotton" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember" />
+              </div>
+
+              <div class="md:col-span-8 space-y-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-ash">Product Photo (Object-Only URL or Upload) *</label>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  <input
+                    id="prodImageUrl"
+                    type="text"
+                    oninput="updateAdminImagePreview(this.value)"
+                    placeholder="https://images.unsplash.com/..."
+                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"
+                  />
+                  <label class="cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal border border-hairline hover:border-ember text-bone text-xs font-bold whitespace-nowrap transition-colors">
+                    <svg class="w-4 h-4 text-ember" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12"></path>
+                    </svg>
+                    <span>Upload Photo</span>
+                    <input id="prodImageFile" type="file" accept="image/*" onchange="handleAdminFileUpload(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="md:col-span-4 flex items-center gap-3 bg-void p-3 rounded-2xl border border-hairline">
+                <img
+                  id="adminImgPreview"
+                  src="${FALLBACK_PHOTO}"
+                  alt="Preview"
+                  class="w-14 h-14 rounded-xl object-cover border border-hairline shrink-0 bg-charcoal"
+                />
+                <div class="space-y-1">
+                  <label class="flex items-center gap-2 text-xs font-bold text-bone cursor-pointer">
+                    <input id="prodFeatured" type="checkbox" class="rounded accent-ember w-4 h-4" />
+                    <span>Hero Featured Drop</span>
+                  </label>
+                  <p class="text-[11px] text-ash">Sets main storefront spotlight.</p>
+                </div>
+              </div>
+
+              <div class="md:col-span-12">
+                <label class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">Description *</label>
+                <textarea id="prodDescription" rows="2" required placeholder="Describe silhouette, drape, fabric weight, outsole, or scent notes..." class="w-full px-3.5 py-2 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"></textarea>
+              </div>
+
+              <div class="md:col-span-12 flex justify-end pt-1">
+                <button type="submit" id="saveProdSubmitBtn" class="px-7 py-3 rounded-xl bg-ember hover:bg-emberDark text-void text-xs sm:text-sm font-bold transition-colors shadow-sm uppercase">
+                  + Publish Piece to Storefront
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Inventory Grid -->
+          <div class="space-y-4">
+            <h3 class="font-display text-2xl font-bold text-bone uppercase">Active Archive Catalog (${products.length})</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${products
+                .map(p => {
+                  const confirming = pendingConfirmDeleteId === p.id;
+                  const sizeSummary = getProductSizes(p).join(', ');
+                  return `
+                  <div class="bg-graphite rounded-2xl border border-hairline p-4 flex items-center gap-4 shadow-xs">
+                    <img
+                      src="${p.image}"
+                      alt="${p.name}"
+                      onerror="this.onerror=null; this.src='${FALLBACK_PHOTO}';"
+                      class="w-20 h-20 rounded-xl object-cover border border-hairline shrink-0 bg-charcoal"
+                    />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-mono-tech text-[10px] font-bold text-ember uppercase">${p.sku || 'NS-ARC'} • ${p.category}</span>
+                        <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded-md ${
+                          p.stock === 'Sold Out'
+                            ? 'bg-void text-ash border border-hairline'
+                            : p.stock === 'Low Stock'
+                            ? 'bg-crimson text-white'
+                            : 'bg-emeraldPop/15 text-emeraldPop border border-emeraldPop/30'
+                        } font-bold">${p.stock}</span>
+                        ${p.featured ? '<span class="font-mono-tech text-[10px] px-2 py-0.5 rounded-md bg-ember text-void font-bold">Hero Drop</span>' : ''}
+                      </div>
+                      <h4 class="font-display text-lg font-bold text-bone truncate mt-0.5">${p.name}</h4>
+                      <p class="font-mono-tech text-xs text-ash font-semibold">${formatNaira(p.price)} • [${sizeSummary}]</p>
+                      <div class="flex items-center gap-2 mt-2.5">
+                        <button
+                          type="button"
+                          onclick="startEditProduct(${p.id})"
+                          class="px-3.5 py-1.5 rounded-lg bg-charcoal hover:bg-ember hover:text-void text-bone text-xs font-bold border border-hairline transition-colors"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onclick="requestDeleteProduct(${p.id})"
+                          class="px-3.5 py-1.5 rounded-lg ${
+                            confirming ? 'bg-crimson text-white' : 'bg-crimson/15 text-crimson hover:bg-crimson/25'
+                          } text-xs font-bold transition-colors"
+                        >
+                          ${confirming ? 'Confirm Delete' : 'Delete'}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+                })
+                .join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateAdminImagePreview(url) {
+      const preview = document.getElementById('adminImgPreview');
+      if (preview) preview.src = url && url.trim() ? url.trim() : FALLBACK_PHOTO;
+    }
+
+    function handleAdminFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (loadEvent) {
+        const dataUrl = loadEvent.target.result;
+        document.getElementById('prodImageUrl').value = dataUrl;
+        updateAdminImagePreview(dataUrl);
+        showToast('Photo uploaded and ready to publish');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminProduct(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editProductId').value;
+      const name = document.getElementById('prodName').value.trim();
+      const sku = document.getElementById('prodSku').value.trim() || `NS-${String(Date.now()).slice(-3)}`;
+      const category = document.getElementById('prodCategory').value;
+      const price = Number(document.getElementById('prodPrice').value);
+      const rawSizes = document.getElementById('prodSizes').value;
+      const sizes = rawSizes
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+      const stock = document.getElementById('prodStock').value;
+      const specTag = document.getElementById('prodSpecTag').value.trim() || 'Archive Spec';
+      const materialDetails = document.getElementById('prodMaterial').value.trim() || 'Nocturne archive standard';
+      const image = document.getElementById('prodImageUrl').value.trim() || FALLBACK_PHOTO;
+      const featured = document.getElementById('prodFeatured').checked;
+      const description = document.getElementById('prodDescription').value.trim();
+
+      if (!name || !price || !description) return;
+      const finalSizes = sizes.length > 0 ? sizes : ['One Size'];
+
+      if (featured) {
+        products.forEach(p => (p.featured = false));
+      }
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id === Number(editId));
+        if (idx !== -1) {
+          products[idx] = {
+            ...products[idx],
+            name,
+            sku,
+            category,
+            price,
+            sizes: finalSizes,
+            stock,
+            specTag,
+            materialDetails,
+            image,
+            featured,
+            description
+          };
+        }
+        showToast(`Updated "${name}"`);
+      } else {
+        products.unshift({
+          id: Date.now(),
+          name,
+          sku,
+          category,
+          price,
+          sizes: finalSizes,
+          stock,
+          specTag,
+          materialDetails,
+          image,
+          featured,
+          description
+        });
+        showToast(`Published "${name}" to catalog`);
+      }
+
+      persistProducts();
+      renderAdminApp();
+    }
+
+    function startEditProduct(productId) {
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+
+      document.getElementById('editProductId').value = p.id;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodSku').value = p.sku || '';
+      document.getElementById('prodCategory').value = p.category;
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodSizes').value = getProductSizes(p).join(', ');
+      document.getElementById('prodStock').value = p.stock;
+      document.getElementById('prodSpecTag').value = p.specTag || '';
+      document.getElementById('prodMaterial').value = p.materialDetails || '';
+      document.getElementById('prodImageUrl').value = p.image;
+      document.getElementById('prodFeatured').checked = Boolean(p.featured);
+      document.getElementById('prodDescription').value = p.description;
+      updateAdminImagePreview(p.image);
+
+      document.getElementById('productFormHeading').textContent = `Editing: ${p.name}`;
+      document.getElementById('saveProdSubmitBtn').textContent = 'Save Piece Changes';
+      document.getElementById('cancelEditProdBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetProductForm() {
+      pendingConfirmDeleteId = null;
+      renderAdminApp();
+    }
+
+    function requestDeleteProduct(productId) {
+      if (pendingConfirmDeleteId === productId) {
+        products = products.filter(p => p.id !== productId);
+        bag = bag.filter(item => item.id !== productId);
+        persistProducts();
+        saveBag();
+        pendingConfirmDeleteId = null;
+        renderAdminApp();
+        showToast('Piece removed from catalog');
+      } else {
+        pendingConfirmDeleteId = productId;
+        renderActiveAdminTabContent();
+      }
+    }
+
+    function renderAdminReviewsTab(target) {
+      const approvedCount = reviews.filter(r => r.approved).length;
+      const pendingCount = reviews.length - approvedCount;
+
+      target.innerHTML = `
+        <div class="space-y-5">
+          <div class="bg-graphite rounded-3xl border border-hairline p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-card">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-bone uppercase">Customer Reviews Moderation</h2>
+              <p class="text-xs text-ash mt-0.5">Control which customer fit &amp; quality reviews appear publicly on the storefront.</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-3.5 py-1.5 rounded-lg bg-emeraldPop/15 text-emeraldPop border border-emeraldPop/30 font-mono-tech font-bold">${approvedCount} Published</span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-crimson/15 text-crimson border border-crimson/30 font-mono-tech font-bold">${pendingCount} Pending / Hidden</span>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            ${
+              reviews.length === 0
+                ? '<div class="bg-graphite p-8 rounded-3xl border border-hairline text-center text-sm text-ash">No customer reviews submitted yet.</div>'
+                : reviews
+                    .map(
+                      rev => `
+                  <div class="bg-graphite rounded-2xl border ${rev.approved ? 'border-hairline' : 'border-ember/60'} p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
+                    <div class="space-y-1.5 max-w-2xl">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-display text-lg font-bold text-bone">${rev.author}</span>
+                        <span class="text-xs text-ash">• ${rev.location}</span>
+                        <span class="text-ember text-xs font-bold">${renderStars(rev.rating)}</span>
+                        <span class="px-2.5 py-0.5 rounded-md font-mono-tech text-[10px] font-bold uppercase ${
+                          rev.approved ? 'bg-emeraldPop/15 text-emeraldPop' : 'bg-ember text-void'
+                        }">
+                          ${rev.approved ? 'Approved & Live' : 'Pending Approval'}
+                        </span>
+                        ${rev.featured ? '<span class="px-2.5 py-0.5 rounded-md bg-charcoal border border-ember/40 text-ember font-mono-tech text-[10px] font-bold uppercase">Featured</span>' : ''}
+                      </div>
+                      <p class="font-mono-tech text-xs font-semibold text-ember">Piece: ${rev.productName} <span class="text-ash font-normal">(${rev.date})</span></p>
+                      <p class="text-sm text-bone/90 leading-relaxed">“${rev.text}”</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onclick="toggleReviewApproval(${rev.id})"
+                        class="px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+                          rev.approved ? 'bg-charcoal hover:bg-void text-bone border border-hairline' : 'bg-emeraldPop hover:opacity-90 text-void'
+                        }"
+                      >
+                        ${rev.approved ? 'Hide / Unpublish' : '✓ Approve & Show'}
+                      </button>
+                      <button
+                        type="button"
+                        onclick="toggleReviewFeatured(${rev.id})"
+                        class="px-3.5 py-2 rounded-xl border border-hairline hover:border-ember text-xs font-bold ${
+                          rev.featured ? 'bg-ember/20 text-ember border-ember/50' : 'bg-void text-ash'
+                        }"
+                      >
+                        ${rev.featured ? '★ Featured' : '☆ Feature'}
+                      </button>
+                      <button
+                        type="button"
+                        onclick="deleteReview(${rev.id})"
+                        class="px-3.5 py-2 rounded-xl bg-crimson/15 hover:bg-crimson/25 text-crimson text-xs font-bold"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                `
+                    )
+                    .join('')
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleReviewApproval(reviewId) {
+      const rev = reviews.find(r => r.id === reviewId);
+      if (!rev) return;
+      rev.approved = !rev.approved;
+      if (!rev.approved) rev.featured = false;
+      persistReviews();
+      renderAdminApp();
+      showToast(rev.approved ? 'Review approved & published' : 'Review hidden from storefront');
+    }
+
+    function toggleReviewFeatured(reviewId) {
+      const rev = reviews.find(r => r.id === reviewId);
+      if (!rev) return;
+      rev.featured = !rev.featured;
+      if (rev.featured) rev.approved = true;
+      persistReviews();
+      renderAdminApp();
+    }
+
+    function deleteReview(reviewId) {
+      reviews = reviews.filter(r => r.id !== reviewId);
+      persistReviews();
+      renderAdminApp();
+      showToast('Review deleted');
+    }
+
+    async function renderAdminSecurityTab(target) {
+      const creds = await getAdminCredentials();
+      target.innerHTML = `
+        <div class="max-w-2xl bg-graphite rounded-3xl border border-hairline p-6 sm:p-8 shadow-card space-y-6">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-bone uppercase">Security &amp; Manager Access</h2>
+            <p class="text-xs text-ash mt-1">
+              Update your manager email/username and password. Credentials are hashed locally via SHA-256.
+            </p>
+          </div>
+
+          <form onsubmit="handleUpdateCredentials(event)" class="space-y-4">
+            <div>
+              <label for="secEmail" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">
+                Manager Email / Username *
+              </label>
+              <input
+                id="secEmail"
+                type="text"
+                required
+                value="${creds.email}"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"
+              />
+            </div>
+
+            <div>
+              <label for="secCurrentPassword" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">
+                Current Password *
+              </label>
+              <input
+                id="secCurrentPassword"
+                type="password"
+                required
+                autocomplete="current-password"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="secNewPassword" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">
+                  New Password (min 6 chars)
+                </label>
+                <input
+                  id="secNewPassword"
+                  type="password"
+                  minlength="6"
+                  autocomplete="new-password"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"
+                />
+              </div>
+              <div>
+                <label for="secConfirmPassword" class="block text-xs font-bold uppercase tracking-wider text-ash mb-1">
+                  Confirm New Password
+                </label>
+                <input
+                  id="secConfirmPassword"
+                  type="password"
+                  minlength="6"
+                  autocomplete="new-password"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-bone focus:outline-none focus:border-ember"
+                />
+              </div>
+            </div>
+
+            <p id="secFeedback" class="hidden text-xs font-bold"></p>
+
+            <div class="pt-1">
+              <button
+                type="submit"
+                class="px-6 py-3 rounded-xl bg-ember hover:bg-emberDark text-void text-xs sm:text-sm font-bold transition-colors uppercase"
+              >
+                Update Credentials
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    async function handleUpdateCredentials(e) {
+      e.preventDefault();
+      const newEmail = document.getElementById('secEmail').value.trim();
+      const currentPwd = document.getElementById('secCurrentPassword').value;
+      const newPwd = document.getElementById('secNewPassword').value;
+      const confirmPwd = document.getElementById('secConfirmPassword').value;
+      const feedback = document.getElementById('secFeedback');
+
+      feedback.classList.remove('hidden', 'text-crimson', 'text-emeraldPop');
+
+      const creds = await getAdminCredentials();
+      const currentHash = await sha256Hex(currentPwd);
+
+      if (currentHash !== creds.passwordHash) {
+        feedback.textContent = 'Current password is incorrect.';
+        feedback.classList.add('text-crimson');
+        return;
+      }
+
+      let nextHash = creds.passwordHash;
+      if (newPwd) {
+        if (newPwd.length < 6) {
+          feedback.textContent = 'New password must be at least 6 characters.';
+          feedback.classList.add('text-crimson');
+          return;
+        }
+        if (newPwd !== confirmPwd) {
+          feedback.textContent = 'New passwords do not match.';
+          feedback.classList.add('text-crimson');
+          return;
+        }
+        nextHash = await sha256Hex(newPwd);
+      }
+
+      localStorage.setItem(STORAGE_KEYS.credentials, JSON.stringify({ email: newEmail, passwordHash: nextHash }));
+      document.getElementById('secCurrentPassword').value = '';
+      document.getElementById('secNewPassword').value = '';
+      document.getElementById('secConfirmPassword').value = '';
+
+      feedback.textContent = 'Manager credentials updated successfully.';
+      feedback.classList.add('text-emeraldPop');
+      showToast('Credentials updated');
+    }
+
+    function resetDemoData() {
+      products = structuredClone(DEFAULT_PRODUCTS);
+      reviews = structuredClone(DEFAULT_REVIEWS);
+      persistProducts();
+      persistReviews();
+      pendingConfirmDeleteId = null;
+      renderAdminApp();
+      showToast('Restored default archive catalog & reviews');
+    }
+
+    // =========================================================================
+    // 5. ENTRY ROUTER: ISOLATES CUSTOMER STOREFRONT FROM /admin ROUTE
+    // =========================================================================
+    function initApplication() {
+      const storefrontEl = document.getElementById('storefrontApp');
+      const adminEl = document.getElementById('adminApp');
+
+      if (isAdminRoute()) {
+        if (storefrontEl) storefrontEl.remove();
+        adminEl.classList.remove('hidden');
+        document.title = 'Store Manager Console — Nocturne Supply';
+        renderAdminApp();
+      } else {
+        if (adminEl) adminEl.remove();
+        storefrontEl.classList.remove('hidden');
+        syncHeroSpotlight();
+        renderCatalog();
+        renderStorefrontReviews();
+        updateBagBadge();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApplication);
+    window.addEventListener('hashchange', () => {
+      window.location.reload();
+    });
+  </script>
+</body>
+</html>
